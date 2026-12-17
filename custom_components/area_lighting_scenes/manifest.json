@@ -1,0 +1,9 @@
+{
+  "domain": "area_lighting_scenes",
+  "name": "Area Lighting Scenes",
+  "version": "1.0.0",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["frontend", "panel_custom", "scene", "websocket_api"],
+  "iot_class": "local_push"
+}

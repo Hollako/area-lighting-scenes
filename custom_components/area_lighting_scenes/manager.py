@@ -42,6 +42,20 @@ def capture_light(state):
             attributes[key] = list(value) if isinstance(value, tuple) else value
     return {"state": "on", "attributes": attributes}
 
+def matches_light(state, target):
+    if state is None or state.state != target["state"]:
+        return False
+    for key, expected in target["attributes"].items():
+        current = state.attributes.get(key)
+        if key == "brightness" and isinstance(current, (int, float)):
+            if abs(current - expected) <= 1:
+                continue
+        if isinstance(current, tuple):
+            current = list(current)
+        if current != expected:
+            return False
+    return True
+
 
 class SceneManager:
     def __init__(self, hass):
@@ -110,11 +124,14 @@ class SceneManager:
             if scene and (scene.hidden_by or scene.disabled):
                 continue
             selected = self.selected_lights(area_id, slot, entries)
+            targets = self.target_states(area_id, slot, selected)
             result[slot] = {
                 "name": self.name(area_id, slot), "entity_id": entity_id,
                 "icon": self.icon(area_id, slot) or (scene.icon if scene else None) or slot_icon(slot),
-                "can_recall": bool(self.target_states(area_id, slot, selected)),
+                "can_recall": bool(targets),
                 "can_save": bool(selected),
+                "matched": bool(targets) and all(matches_light(self.hass.states.get(id_), target)
+                                                 for id_, target in targets.items()),
             }
         return result
 

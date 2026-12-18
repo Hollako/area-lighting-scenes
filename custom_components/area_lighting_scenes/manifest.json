@@ -1,9 +1,11 @@
 {
   "domain": "area_lighting_scenes",
   "name": "Area Lighting Scenes",
-  "version": "1.0.0",
-  "codeowners": [],
+  "version": "1.0.1",
+  "codeowners": ["@Hollako"],
   "config_flow": true,
   "dependencies": ["frontend", "panel_custom", "scene", "websocket_api"],
-  "iot_class": "local_push"
+  "documentation": "https://github.com/Hollako/area-lighting-scenes#readme",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Hollako/area-lighting-scenes/issues"
 }

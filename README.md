@@ -1,6 +1,20 @@
 # Area Lighting Scenes
 
-Copy `custom_components/area_lighting_scenes` into Home Assistant's `config/custom_components` directory and restart Home Assistant. In **Settings → Devices & services**, add **Area Lighting Scenes**. Open the dashboard of the same name in the sidebar.
+Save and recall lighting presets for each Home Assistant area. The integration includes a sidebar dashboard and a dashboard card.
+
+<!-- ha-marketplace:exclude-start -->
+## Install from Marketplace
+
+1. On Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link**.
+2. Enter `Hollako/area-lighting-scenes` and select **Add**. Connect GitHub if prompted.
+3. Open **Area Lighting Scenes**, select **Install**, and restart Home Assistant when prompted.
+
+For a manual installation, copy `custom_components/area_lighting_scenes` into Home Assistant's `config/custom_components` directory and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
+
+## Set up
+
+In **Settings → Devices & services → Add integration**, select **Area Lighting Scenes**. Open the dashboard of the same name in the sidebar.
 
 Each Home Assistant area starts with **High (100%)**, **Medium (70%)**, **Low (40%)**, **Night (20%)**, and **Off**. The defaults use the lights assigned to the area, including lights that inherit their device’s area. On/off lights turn on for every nonzero preset.
 
